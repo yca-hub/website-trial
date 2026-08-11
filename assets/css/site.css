@@ -1,11 +1,19 @@
 /* Blueskeye AI — site styles
-   Color system: every accent derives from one hue via OKLCH so the
-   whole palette can be re-tuned by changing --hue-accent / --hue-navy. */
+   Color system: navy stays the constant brand anchor; a calm teal carries
+   the "health" half of the palette (capability/action surfaces) and a
+   muted coral is reserved for the "emotion" half, spent in just one or
+   two spots rather than spread across every section. */
 
-@property --hue-accent {
+@property --hue-teal {
 	syntax: '<number>';
 	inherits: true;
-	initial-value: 120;
+	initial-value: 193;
+}
+
+@property --hue-coral {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 28;
 }
 
 @property --hue-navy {
@@ -15,16 +23,18 @@
 }
 
 :root {
-	--hue-accent: 120;
+	--hue-teal: 193;
+	--hue-coral: 28;
 	--hue-navy: 255;
 
 	--color-navy-900: oklch(24% 0.09 var(--hue-navy));
 	--color-navy-700: oklch(32% 0.10 var(--hue-navy));
-	--color-lime: oklch(88% 0.19 var(--hue-accent));
-	--color-lime-ink: oklch(28% 0.06 var(--hue-navy));
-	--color-green-700: oklch(46% 0.13 var(--hue-accent));
-	--color-green-500: oklch(62% 0.16 var(--hue-accent));
-	--color-green-300: oklch(80% 0.17 var(--hue-accent));
+	--color-teal-700: oklch(40% 0.09 var(--hue-teal));
+	--color-teal-500: oklch(54% 0.10 var(--hue-teal));
+	--color-teal-300: oklch(74% 0.10 var(--hue-teal));
+	--color-teal-200: oklch(85% 0.08 var(--hue-teal));
+	--color-teal-ink: oklch(24% 0.05 var(--hue-navy));
+	--color-coral: oklch(70% 0.14 var(--hue-coral));
 	--color-ink: oklch(22% 0.02 var(--hue-navy));
 	--color-gray-600: oklch(48% 0.01 var(--hue-navy));
 	--color-gray-300: oklch(85% 0.005 var(--hue-navy));
@@ -147,8 +157,8 @@ p { margin: 0 0 1em; }
 }
 
 .btn-primary {
-	background: var(--color-lime);
-	color: var(--color-lime-ink);
+	background: var(--color-teal-200);
+	color: var(--color-teal-ink);
 }
 
 .btn-primary:hover { filter: brightness(1.05); }
@@ -168,30 +178,18 @@ p { margin: 0 0 1em; }
 	color: white;
 	padding-block: 4rem 5rem;
 	overflow: hidden;
-	isolation: isolate;
 }
 
-.hero::before {
-	content: "";
+.hero-texture {
 	position: absolute;
-	inset: -20%;
-	z-index: -1;
-	background:
-		radial-gradient(45% 35% at 20% 15%, oklch(55% 0.14 var(--hue-accent) / 0.35), transparent 70%),
-		radial-gradient(40% 40% at 85% 20%, oklch(40% 0.12 var(--hue-navy) / 0.55), transparent 70%),
-		radial-gradient(55% 45% at 50% 100%, oklch(30% 0.10 var(--hue-navy) / 0.7), transparent 70%);
-	filter: blur(40px);
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	opacity: 0.55;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.hero::before { animation: drift 22s ease-in-out infinite alternate; }
-}
-
-@keyframes drift {
-	to { transform: translate3d(2%, -3%, 0) scale(1.05); }
-}
-
-.hero .wrap { text-align: center; position: relative; }
+.hero .wrap { text-align: center; position: relative; z-index: 1; }
 
 .hero p.lede {
 	max-width: 46rem;
@@ -292,7 +290,7 @@ p { margin: 0 0 1em; }
 
 /* Capabilities */
 .capabilities {
-	background: linear-gradient(180deg, var(--color-green-700), var(--color-green-300));
+	background: linear-gradient(180deg, var(--color-teal-700), var(--color-teal-300));
 	color: white;
 	padding-block: 4.5rem;
 }
@@ -326,7 +324,7 @@ p { margin: 0 0 1em; }
 .industries { padding-block: 4.5rem; }
 
 .industries .intro { text-align: center; max-width: 40rem; margin: 0 auto 3rem; }
-.industries .eyebrow { color: var(--color-green-700); text-align: center; }
+.industries .eyebrow { color: var(--color-teal-700); text-align: center; }
 
 .industry-grid {
 	display: grid;
@@ -350,7 +348,7 @@ p { margin: 0 0 1em; }
 
 /* CTA banner */
 .cta-banner {
-	background: var(--color-green-500);
+	background: var(--color-teal-500);
 	color: white;
 	border-radius: 16px;
 	padding: 2rem;
@@ -365,7 +363,7 @@ p { margin: 0 0 1em; }
 
 /* Mission */
 .mission { padding-block: 1rem 4.5rem; text-align: center; }
-.mission .eyebrow { color: var(--color-green-700); text-align: center; }
+.mission .eyebrow { color: var(--color-teal-700); text-align: center; }
 .mission .wrap { max-width: 46rem; }
 .mission p { color: var(--color-gray-600); }
 .mission p:first-of-type { color: var(--color-ink); font-weight: 600; }
@@ -380,7 +378,7 @@ p { margin: 0 0 1em; }
 	align-items: center;
 }
 
-.stats .eyebrow { color: var(--color-green-700); }
+.stats .eyebrow { color: var(--color-teal-700); }
 
 .stat-list { border-top: 1px solid var(--color-gray-300); }
 
@@ -414,7 +412,7 @@ p { margin: 0 0 1em; }
 }
 
 .vision .eyebrow { text-align: center; }
-.vision h2 .accent { color: var(--color-lime); }
+.vision h2 .accent { color: var(--color-coral); }
 
 /* Footer */
 .site-footer {
