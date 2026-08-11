@@ -1,6 +1,6 @@
 # website-trial
 
-Clone/scaffold for [blueskeye.com](https://www.blueskeye.com/), deployed via GitHub Pages
+Site for [Blueskeye AI](https://www.blueskeye.com/), deployed via GitHub Pages
 (see `.github/workflows/static.yml`).
 
 The site files live at the repo root (`index.html`, `assets/`, `images/`) so GitHub Pages
@@ -8,11 +8,12 @@ can serve `index.html` directly.
 
 ## Status
 
-This scaffold is based on the **Ethereal** template by [HTML5 UP](https://html5up.net),
-which the live site is built on. This environment's network egress policy blocks direct
-access to blueskeye.com, so the actual page copy/images from the live site have not yet
-been pulled in — the placeholder ("Lorem ipsum...") text from the original template is
-still in place. Replace the placeholder content in `index.html` with the real site copy
-and swap the images in `images/` to complete the clone.
+Built on the **Ethereal** template by [HTML5 UP](https://html5up.net). The placeholder
+template copy and stock photos have been replaced with real Blueskeye AI content and
+imagery (logo + facial-landmark/emotion-analysis demo screenshots in `images/`).
+
+This environment's network egress policy blocks direct access to blueskeye.com, so the
+copy here was drafted from the supplied logo/screenshots rather than crawled from the
+live site — review it against the real site and adjust wording as needed.
 
 Template license/attribution: see `TEMPLATE-README.txt` and `LICENSE.txt`.
